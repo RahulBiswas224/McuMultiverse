@@ -13,35 +13,47 @@ function App() {
   const [status, setStatus] = useState("SACRED TIMELINE SECURE");
   const [statusClass, setStatusClass] = useState("status-secure");
 
-  // The Fractured Timeline Data
-  const universeData = [
-    "1945: Steve Rogers is frozen in the Arctic ice",
-    "1949 ALTERNATE: Steve Rogers arrives from the future to remain with Peggy Carter",
-    "2015: The Avengers destroy Ultron and save Sokovia",
-    "2015 ALTERNATE: Infinity Ultron eradicates his universe and breaches the Multiverse",
-    "2024: Wanda Maximoff spontaneously generates the Westview Anomaly",
-    "2024: Multiversal entities breach Earth-616; Peter Parker is erased from global memory",
-    "END OF TIME: He Who Remains is killed. The Sacred Timeline fractures."
-  ];
-
-  // Automated Feed Sequence
+  // Automated Feed Sequence (Now fetching from the SQL Database API)
   useEffect(() => {
     const timeouts = [];
-    let delay = 0;
 
-    universeData.forEach((event, index) => {
-      const timeoutId = setTimeout(() => {
-        setEvents(prev => [...prev, event]);
+    const fetchTimeline = async () => {
+      try {
+        // 1. Connect to the TVA Mainframe API
+        const response = await fetch('http://localhost:3001/api/events');
+        const dbRows = await response.json();
         
-        if (index === universeData.length - 1) {
-          setStatus("BRANCH VARIANCE DETECTED");
-          setStatusClass("status-variance");
-        }
-      }, delay);
-      timeouts.push(timeoutId);
-      delay += 1000;
-    });
+        // 2. Format the raw SQL data back into the monitor's display format
+        const universeData = dbRows.map(row => `${row.year}: ${row.event_description}`);
+        
+        // 3. Run the automated terminal feed
+        let delay = 0;
+        universeData.forEach((event, index) => {
+          const timeoutId = setTimeout(() => {
+            setEvents(prev => [...prev, event]);
+            
+            // Trigger the red alert when we hit the final timeline fracture
+            if (index === universeData.length - 1) {
+              setStatus("BRANCH VARIANCE DETECTED");
+              setStatusClass("status-variance");
+            }
+          }, delay);
+          
+          timeouts.push(timeoutId);
+          delay += 1000;
+        });
 
+      } catch (error) {
+        console.error("TVA API CONNECTION LOST:", error);
+        setEvents(["ERROR: UNABLE TO ESTABLISH CONNECTION TO MULTIVERSE DATABASE"]);
+        setStatus("CONNECTION FAILED");
+        setStatusClass("status-variance");
+      }
+    };
+
+    fetchTimeline();
+
+    // Cleanup function to prevent memory leaks and strict-mode double-renders
     return () => {
       timeouts.forEach(clearTimeout);
     };
