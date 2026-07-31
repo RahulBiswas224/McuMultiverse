@@ -193,3 +193,61 @@ body {
   letter-spacing: 2px;
   font-size: 1rem;
 }
+
+/* Update this existing class */
+.terminal-feed {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-right: 20px;
+  overflow-y: auto; /* THE FIX: Allows vertical scrolling */
+}
+
+/* Add these new rules to hide the default browser scrollbar */
+.terminal-feed::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+.terminal-feed {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+
+/* Update scroll arrows to look interactive */
+.scroll-arrow {
+  font-size: 0.8rem;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+.scroll-arrow:hover {
+  opacity: 1;
+  text-shadow: 0 0 5px #ffb471;
+}
+
+.scroll-track {
+  flex-grow: 1;
+  width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 2px,
+    rgba(255, 180, 113, 0.4) 2px,
+    rgba(255, 180, 113, 0.4) 4px
+  );
+  margin: 5px 0;
+  position: relative;
+}
+
+/* Functional scroll thumb that reacts dynamically */
+.scroll-thumb {
+  position: absolute;
+  left: -4px;
+  width: 10px;
+  height: 25px;
+  background-color: #ffb471;
+  box-shadow: 0 0 5px #ffb471;
+  transition: top 0.1s ease-out;
+}
