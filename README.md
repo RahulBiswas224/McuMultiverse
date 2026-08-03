@@ -37,7 +37,7 @@ Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
 ### 1. Clone the Repository & Navigate to the App
 
 ```bash
-git clone https://github.com/your-username/mcu-multiverse.git
+git clone https://github.com/RahulBiswas224/McuMultiverse.git
 cd mcu-multiverse/tva-monitor
 ```
 
