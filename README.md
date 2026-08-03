@@ -38,7 +38,7 @@ Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
 
 ```bash
 git clone https://github.com/RahulBiswas224/McuMultiverse.git
-cd mcu-multiverse/tva-monitor
+cd McuMultiverse/tva-monitor
 ```
 
 ### 2. Install Dependencies
